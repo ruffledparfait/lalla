@@ -48,8 +48,8 @@ public class Jeopardy implements ActionListener {
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		quizPanel = new JPanel();
 		frame.setLayout(new BorderLayout());
-		panel = createHeader(null);
-		panel.add(quizPanel);
+		panel = createHeader("Countries");
+		quizPanel.add(panel);
 		frame.add(quizPanel);
 		// 1. Make the frame show up
 		
@@ -58,11 +58,11 @@ public class Jeopardy implements ActionListener {
 		// 3. Create a JPanel variable to hold the header using the createHeader method
 
 		// 4. Add the header component to the quizPanel
-
+		
 		// 5. Add the quizPanel to the frame
 
 		// 6. Use the createButton method to set the value of firstButton
-		firstButton = createButton("Animals");
+		firstButton = createButton("$200");
 		// 7. Add the firstButton to the quizPanel
 		quizPanel.add(firstButton);
 		// 8. Write the code to complete the createButton() method below. Check that your
@@ -70,11 +70,13 @@ public class Jeopardy implements ActionListener {
 
 		// 9. Use the secondButton variable to hold a button using the createButton
 		// method
+		secondButton = createButton("$400");
 
 		// 10. Add the secondButton to the quizPanel
-
+		quizPanel.add(secondButton);
 		// 11. Add action listeners to the buttons (2 lines of code)
-
+		firstButton.addActionListener(this);
+		secondButton.addActionListener(this);
 		// 12. Write the code to complete the actionPerformed() method below
 
 		// 13. Add buttons so that you have $200, $400, $600, $800 and $1000 questions
@@ -98,12 +100,12 @@ public class Jeopardy implements ActionListener {
 		// Create a new JButton
 		JButton wow = new JButton();
 		// Set the text of the button to the dollarAmount
-		wow.setText("$100");
+		wow.setText(dollarAmount);
 		// Increment the buttonCount (this should make the layout vertical)
-		
+		buttonCount++;
 		// Return your new button instead of the temporary button
-
-		return new JButton();
+		
+		return wow;
 	}
 
 	@Override
@@ -114,34 +116,45 @@ public class Jeopardy implements ActionListener {
 
 		JButton buttonPressed = (JButton) e.getSource();
 		// If the buttonPressed was the firstButton
-
+		if(buttonPressed == firstButton) {
+			askQuestion("whats the capital of france?", "paris", 200);
+		}
+		else if(buttonPressed == secondButton) {
+			askQuestion("80 liechenstein soldiers were sent out on 1866, how many people came back?", "81", 400);
+		}
 			// Call the askQuestion() method
- 
-		// Complete the code in the askQuestion() method. When you play the game, the score should change.
-
-		// If the buttonPressed was the secondButton
-
+		
+			// Complete the code in the askQuestion() method. When you play the game, the score should change.
+		
+			// If the buttonPressed was the secondButton
+		
 			// Call the askQuestion() method with a harder question
-
-		// Clear the text on the button that was pressed (set the button text to nothing)
+		
+			// Clear the text on the button that was pressed (set the button text to nothing)
 
 	}
 
 	private void askQuestion(String question, String correctAnswer, int prizeMoney) {
 		
 		// Use the playJeopardyTheme() method to play music while the use thinks of an answer
-		
+		playJeopardyTheme();
 		// Remove this temporary message and replace it with a pop-up that asks the user the question
-		JOptionPane.showMessageDialog(null, "this is where the question will be asked");
-		
 		// Stop the theme music when they have entered their response.
-		
+		String answer = JOptionPane.showInputDialog(question);
 		// If the answer is correct
-
+		stopJeopardyTheme();
+		if(answer.equalsIgnoreCase(correctAnswer)) {
+			score += prizeMoney;
+			JOptionPane.showMessageDialog(null, "CORRECT!!!");
+		}
 			// Increase the score by the prizeMoney
+		else {
+			score -= prizeMoney;
+			JOptionPane.showMessageDialog(null, "better luck next time buddy");
+		}
 
 			// Pop up a message to tell the user they were correct
-
+		updateScore();
 		// Otherwise
 
 			// Decrement the score by the prizeMoney
