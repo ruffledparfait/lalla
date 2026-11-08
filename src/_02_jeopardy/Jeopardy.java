@@ -33,7 +33,8 @@ import game_tools.Sound;
 public class Jeopardy implements ActionListener {
 	private JButton firstButton;
 	private JButton secondButton;
-	private JButton thirdButton, fourthButton;
+	private JButton thirdButton, fourthButton; 
+	private JButton fifthButton;
 	private JPanel quizPanel;
 	private int score = 0;
 	private JLabel scoreBox = new JLabel("0");
@@ -48,7 +49,8 @@ public class Jeopardy implements ActionListener {
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		quizPanel = new JPanel();
 		frame.setLayout(new BorderLayout());
-		panel = createHeader("Countries");
+		panel = createHeader("Geographic History");
+		
 		quizPanel.add(panel);
 		frame.add(quizPanel);
 		// 1. Make the frame show up
@@ -63,6 +65,10 @@ public class Jeopardy implements ActionListener {
 
 		// 6. Use the createButton method to set the value of firstButton
 		firstButton = createButton("$200");
+		secondButton = createButton("$400");
+		thirdButton = createButton("$600");
+		fourthButton = createButton("$800");
+		fifthButton = createButton("$1000");
 		// 7. Add the firstButton to the quizPanel
 		quizPanel.add(firstButton);
 		// 8. Write the code to complete the createButton() method below. Check that your
@@ -70,13 +76,19 @@ public class Jeopardy implements ActionListener {
 
 		// 9. Use the secondButton variable to hold a button using the createButton
 		// method
-		secondButton = createButton("$400");
+		
 
 		// 10. Add the secondButton to the quizPanel
 		quizPanel.add(secondButton);
+		quizPanel.add(thirdButton);
+		quizPanel.add(fourthButton);
+		quizPanel.add(fifthButton);
 		// 11. Add action listeners to the buttons (2 lines of code)
 		firstButton.addActionListener(this);
 		secondButton.addActionListener(this);
+		thirdButton.addActionListener(this);
+		fourthButton.addActionListener(this);
+		fifthButton.addActionListener(this);
 		// 12. Write the code to complete the actionPerformed() method below
 
 		// 13. Add buttons so that you have $200, $400, $600, $800 and $1000 questions
@@ -90,7 +102,7 @@ public class Jeopardy implements ActionListener {
 		quizPanel.setLayout(new GridLayout(buttonCount + 1, 3));
 		frame.add(makeScorePanel(), BorderLayout.NORTH);
 		frame.setSize(Toolkit.getDefaultToolkit().getScreenSize().height,
-				Toolkit.getDefaultToolkit().getScreenSize().width);
+				Toolkit.getDefaultToolkit().getScreenSize().height);
 		frame.setVisible(true);
 	}
 
@@ -118,9 +130,23 @@ public class Jeopardy implements ActionListener {
 		// If the buttonPressed was the firstButton
 		if(buttonPressed == firstButton) {
 			askQuestion("whats the capital of france?", "paris", 200);
+			firstButton.setVisible(false);
 		}
 		else if(buttonPressed == secondButton) {
 			askQuestion("80 liechenstein soldiers were sent out on 1866, how many people came back?", "81", 400);
+			secondButton.setVisible(false);
+		}
+		else if(buttonPressed == thirdButton) {
+			askQuestion("Which country shares the longest continuous land border with another single country?", "Canada", 600);
+			thirdButton.setVisible(false);
+		}
+		else if(buttonPressed == fourthButton) {
+			askQuestion("What year was the Declaration of Independence signed?", "1776", 800);
+			fourthButton.setVisible(false);
+		}
+		else {
+			askQuestion("What was the world's first known written law code?", "Code of Hammurabi", 1000);
+			fifthButton.setVisible(false);
 		}
 			// Call the askQuestion() method
 		
