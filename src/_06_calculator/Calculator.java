@@ -27,7 +27,7 @@ public class Calculator implements ActionListener {
 	JTextField o = new JTextField(); //1
 	JTextField p = new JTextField(); //2
 	public void run() {
-		Dimension ob = new Dimension(350, 200);
+		Dimension ob = new Dimension(340, 200);
 		Dimension q = new Dimension(130, 25);
 		Dimension u = new Dimension(80, 25);
 		o.setPreferredSize(q);
